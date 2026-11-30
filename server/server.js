@@ -25,7 +25,8 @@ app.get("/api/health", async (req, res) => {
   try {
     await checkDatabase();
     res.json({ status: "ok", database: "connected" });
-  } catch {
+  } catch (error) {
+    console.error("Database health check failed:", error.code || error.name || "UNKNOWN");
     res.status(503).json({ status: "error", database: "unavailable" });
   }
 });
@@ -43,5 +44,3 @@ if (require.main === module) {
 }
 
 module.exports = app;
-
-
