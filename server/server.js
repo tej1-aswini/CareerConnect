@@ -17,6 +17,9 @@ app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobsRoutes);
 app.use("/api/applications", applicationsRoutes);
 app.use("/api/admin", adminRoutes);
+app.get("/", (req, res) => {
+  res.send("CareerConnect Backend is Running Successfully!");
+});
 
 app.get("/api/health", async (req, res) => {
   try {
