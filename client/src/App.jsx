@@ -331,7 +331,7 @@ function App() {
       {page === "dashboard" && user && (
         <section className="dashboard page-section">
           <h2>Welcome, {user.name}!</h2>
-          <p className="dashboard-subtitle">{user.role === "student" ? "Student Dashboard" : "Recruiter Dashboard"}</p>
+          <p className="dashboard-subtitle">{user.role === "student" ? "Student Dashboard" : user.role === "admin" ? "Admin Dashboard" : "Recruiter Dashboard"}</p>
           {user.role === "admin" ? (<AdminDashboard data={adminData} />) : user.role === "student" ? (
             <>
               <div className="dashboard-stats">
@@ -511,4 +511,3 @@ function formatStatus(status) {
 }
 
 export default App;
-
