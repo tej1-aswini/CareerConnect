@@ -27,7 +27,7 @@ router.get("/overview", requireAuth, requireRole("admin"), async (req, res, next
        FROM jobs j
        LEFT JOIN users u ON u.id = j.recruiter_id
        LEFT JOIN applications a ON a.job_id = j.id
-       GROUP BY j.id
+       GROUP BY j.id, j.title, j.company, j.location, j.created_at, u.name
        ORDER BY j.created_at DESC
        LIMIT 10`,
     );
